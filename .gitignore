@@ -1,0 +1,30 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies
+**/node_modules/
+
+# Python virtual environments
+**/venv/
+**/.venv/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Build files
+**/dist/
+**/build/
+
+# Uploaded resumes
+**/uploads/resumes/
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/

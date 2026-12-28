@@ -1,0 +1,557 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h1 {
+  text-align: center;
+  color: #3730a3;
+  font-size: 28px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-top: 8px;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-top: 30px;
+  color: #222;
+}
+
+.description {
+  text-align: center;
+  color: #777;
+  margin: 10px 0 25px;
+}
+
+.role-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.role-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #3730a3;
+  background: white;
+  color: #3730a3;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.role-buttons button.active {
+  background: #3730a3;
+  color: white;
+}
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: bold;
+}
+
+form input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 13px;
+  background: #3730a3;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #272078;
+}
+
+.footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.switch-page {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #555;
+}
+
+.switch-page button {
+  display: block;
+  margin: 8px auto 0;
+  border: none;
+  background: none;
+  color: #3730a3;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.switch-page button:hover {
+  text-decoration: underline;
+}
+
+form select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+}
+
+/* Dashboard Full Screen Layout */
+
+.dashboard-container {
+  align-items: flex-start;
+  padding: 30px;
+}
+
+.dashboard-card {
+  max-width: 1200px;
+  min-height: 85vh;
+  padding: 35px;
+}
+
+/* Dashboard Menu */
+
+.dashboard-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.dashboard-menu button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #3730a3;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dashboard-menu button:hover {
+  background: #272078;
+}
+
+/* Profile Details */
+
+.profile-details {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f5f6ff;
+  border-radius: 10px;
+}
+
+.profile-details p {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Mobile Screen */
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 10px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .dashboard-menu {
+    flex-direction: column;
+  }
+
+  .dashboard-menu button {
+    width: 100%;
+  }
+}
+.jobs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.job-card {
+  background: #f5f6ff;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.job-card h4 {
+  color: #3730a3;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.job-card p {
+  margin-bottom: 12px;
+  color: #333;
+  line-height: 1.5;
+}
+/* Resume Analysis Skills */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.skill-item {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* Student Dashboard Analytics */
+
+.dashboard-analytics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.dashboard-analytics .job-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.dashboard-analytics .job-card h4 {
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.dashboard-analytics .job-card h2 {
+  color: #2563eb;
+  font-size: 28px;
+  margin: 0;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 600px) {
+  .dashboard-analytics {
+    grid-template-columns: 1fr;
+  }
+}
+/* Student Progress Overview */
+
+.student-progress {
+  margin-top: 30px;
+}
+
+.student-progress h3 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.student-progress .job-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.student-progress .job-card h4 {
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.student-progress .job-card h2 {
+  color: #2563eb;
+  font-size: 28px;
+  margin: 0;
+}
+/* Application Status Pie Chart */
+.chart-container {
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chart-container h3 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+.students-table select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+.students-table select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+.job-search {
+  padding: 10px;
+  width: 280px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 10px 10px 15px 0;
+}
+.job-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.job-controls select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.job-controls button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* Admin Manage Jobs Table */
+.admin-jobs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+}
+
+.admin-jobs-table th,
+.admin-jobs-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.admin-jobs-table th {
+  background-color: #3730a3;
+  color: white;
+  font-weight: 600;
+}
+
+.admin-jobs-table tr:hover {
+  background-color: #f1f0ff;
+}
+/* Job Status Labels */
+.job-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.job-status.open {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.job-status.closed {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+/* Manage Jobs Action Buttons */
+.admin-jobs-table button {
+  padding: 7px 12px;
+  margin: 3px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.job-edit-btn {
+  background-color: #2563eb;
+}
+
+.job-close-btn {
+  background-color: #f59e0b;
+}
+
+.job-reopen-btn {
+  background-color: #16a34a;
+}
+
+.job-delete-btn {
+  background-color: #dc2626;
+}
+
+.admin-jobs-table button:hover {
+  opacity: 0.85;
+}
+/* Admin Manage Students Search */
+.student-search {
+  padding: 10px;
+  width: 280px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 10px 10px 15px 0;
+  font-size: 14px;
+}
+
+.student-search:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+/* Manage Students Department Filter */
+.student-search + select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 10px 0 15px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.student-search + select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+/* Admin Manage Applications Controls */
+.application-search {
+  padding: 10px;
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 10px 10px 15px 0;
+  font-size: 14px;
+}
+
+.application-search:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.application-search + select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 10px 0 15px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+/* Mobile and Tablet Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+  .dashboard-analytics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .job-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .job-search,
+  .student-search,
+  .application-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .profile-details {
+    padding: 12px;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 650px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+}
+
+@media screen and (max-width: 480px) {
+
+  .dashboard-analytics {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .job-card {
+    padding: 12px;
+  }
+
+}
