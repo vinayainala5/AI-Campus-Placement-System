@@ -14,7 +14,7 @@ import {
 import { useState } from 'react'
 import * as XLSX from 'xlsx'
 import './App.css'
-
+const API_BASE_URL = "https://ai-campus-placement-system.onrender.com";
 function App() {
   const [role, setRole] = useState('Student')
   const [page, setPage] = useState('login')
@@ -170,8 +170,8 @@ const placementProgressData = [
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/students/register',
-        {
+  `${API_BASE_URL}/api/students/register`,
+  {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -210,8 +210,8 @@ const placementProgressData = [
 
     // Select API based on the chosen role
     const loginURL = role === 'Admin'
-      ? 'http://localhost:5000/api/admin/login'
-      : 'http://localhost:5000/api/students/login'
+  ? `${API_BASE_URL}/api/admin/login`
+  : `${API_BASE_URL}/api/students/login`
 
     try {
       const response = await fetch(loginURL, {
@@ -276,7 +276,7 @@ const placementProgressData = [
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        'http://localhost:5000/api/students/profile',
+        `${API_BASE_URL}/api/students/profile`,
         {
           method: 'GET',
           headers: {
@@ -306,7 +306,7 @@ const placementProgressData = [
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/jobs'
+        `${API_BASE_URL}/api/jobs`
       )
 
       const data = await response.json()
@@ -348,7 +348,7 @@ async function handleAddJob(e) {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      'http://localhost:5000/api/jobs/add',
+      `${API_BASE_URL}/api/jobs/add`,
       {
         method: 'POST',
         headers: {
@@ -404,7 +404,7 @@ async function handleUpdateJob(e) {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      `http://localhost:5000/api/jobs/update/${editingJob._id}`,
+      `${API_BASE_URL}/api/jobs/update/${editingJob._id}`,
       {
         method: 'PUT',
         headers: {
@@ -445,7 +445,7 @@ async function handleCloseJob(jobId) {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      `http://localhost:5000/api/jobs/close/${jobId}`,
+      `${API_BASE_URL}/api/jobs/close/${jobId}`,
       {
         method: 'PUT',
         headers: {
@@ -480,7 +480,7 @@ async function handleReopenJob(jobId) {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      `http://localhost:5000/api/jobs/reopen/${jobId}`,
+      `${API_BASE_URL}/api/jobs/reopen/${jobId}`,
       {
         method: 'PUT',
         headers: {
@@ -518,7 +518,7 @@ async function handleDeleteJob(jobId) {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      `http://localhost:5000/api/jobs/delete/${jobId}`,
+      `${API_BASE_URL}/api/jobs/delete/${jobId}`,
       {
         method: 'DELETE',
         headers: {
@@ -551,7 +551,7 @@ async function handleDeleteJob(jobId) {
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        `http://localhost:5000/api/applications/apply/${jobId}`,
+        `${API_BASE_URL}/api/applications/apply/${jobId}`,
         {
           method: 'POST',
           headers: {
@@ -582,7 +582,7 @@ async function handleDeleteJob(jobId) {
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        'http://localhost:5000/api/applications/my-applications',
+        `${API_BASE_URL}/api/applications/my-applications`,
         {
           method: 'GET',
           headers: {
@@ -614,7 +614,7 @@ async function handleViewStudents() {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      'http://localhost:5000/api/students/all',
+      `${API_BASE_URL}/api/students/all`,
       {
         headers: {
           'Authorization': `Bearer ${token}`
@@ -679,7 +679,7 @@ async function handleViewJobs() {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      'http://localhost:5000/api/jobs/all',
+      `${API_BASE_URL}/api/jobs/all`,
       {
         headers: {
           'Authorization': `Bearer ${token}`
@@ -755,7 +755,7 @@ async function handleAdminViewApplications() {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      'http://localhost:5000/api/applications/all',
+      `${API_BASE_URL}/api/applications/all`,
       {
         headers: {
           'Authorization': `Bearer ${token}`
@@ -823,7 +823,7 @@ async function handleAdminDashboard() {
 
     // Load all applications
     const response = await fetch(
-      'http://localhost:5000/api/applications/all',
+      `${API_BASE_URL}/api/applications/all`,
       {
         headers: {
           'Authorization': `Bearer ${token}`
@@ -839,7 +839,7 @@ async function handleAdminDashboard() {
 
       // Load all job postings
       const jobResponse = await fetch(
-        'http://localhost:5000/api/jobs/all',
+        `${API_BASE_URL}/api/jobs/all`,
         {
           headers: {
             'Authorization': `Bearer ${token}`
@@ -857,7 +857,7 @@ async function handleAdminDashboard() {
 
       // Load all registered students
       const studentResponse = await fetch(
-        'http://localhost:5000/api/students/all',
+        `${API_BASE_URL}/api/students/all`,
         {
           headers: {
             'Authorization': `Bearer ${token}`
@@ -893,7 +893,7 @@ async function handleUpdateApplicationStatus(applicationId, status) {
     const token = localStorage.getItem('token')
 
     const response = await fetch(
-      `http://localhost:5000/api/applications/update-status/${applicationId}`,
+      `${API_BASE_URL}/api/applications/update-status/${applicationId}`,
       {
         method: 'PUT',
         headers: {
@@ -949,7 +949,7 @@ async function handleUpdateApplicationStatus(applicationId, status) {
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        'http://localhost:5000/api/students/profile',
+        `${API_BASE_URL}/api/students/profile`,
         {
           method: 'PUT',
           headers: {
@@ -1008,7 +1008,7 @@ if (resumeFile.size > 5 * 1024 * 1024) {
     formData.append('resume', resumeFile)
 
     const response = await fetch(
-      'http://localhost:5000/api/resumes/upload',
+      `${API_BASE_URL}/api/resumes/upload`,
       {
         method: 'POST',
         headers: {
@@ -1057,7 +1057,7 @@ async function handleJobMatch(e) {
 
   try {
     const response = await fetch(
-      'http://127.0.0.1:8000/match-job',
+      `${API_BASE_URL}/api/jobs/match`,
       {
         method: 'POST',
         headers: {
@@ -1108,7 +1108,7 @@ async function handleSkillGap() {
   try {
 
     const response = await fetch(
-      'http://127.0.0.1:8000/skill-gap',
+      `${API_BASE_URL}/api/skill-gap`,
       {
         method: 'POST',
         headers: {
@@ -1151,7 +1151,7 @@ async function handleJobRecommendations() {
   try {
 
     const response = await fetch(
-      'http://127.0.0.1:8000/recommend-jobs',
+      `${API_BASE_URL}/api/jobs/recommend`,
       {
         method: 'POST',
         headers: {
@@ -1199,7 +1199,7 @@ const handlePlacementPrediction = async () => {
   try {
 
     const response = await fetch(
-      'http://127.0.0.1:8000/predict-placement',
+      `${API_BASE_URL}/api/placement/predict`,
       {
         method: 'POST',
         headers: {
@@ -1245,7 +1245,7 @@ async function handleDashboard() {
 
     // Fetch available jobs
     const jobsResponse = await fetch(
-      'http://localhost:5000/api/jobs'
+      `${API_BASE_URL}/api/jobs`
     )
 
     const jobsData = await jobsResponse.json()
@@ -1257,7 +1257,7 @@ async function handleDashboard() {
 
     // Fetch student applications
     const applicationsResponse = await fetch(
-      'http://localhost:5000/api/applications/my-applications',
+      `${API_BASE_URL}/api/applications/my-applications`,
       {
         headers: {
           'Authorization': `Bearer ${token}`
