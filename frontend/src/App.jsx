@@ -1152,7 +1152,7 @@ async function handleJobRecommendations() {
   try {
 
     const response = await fetch(
-      `${API_BASE_URL}/api/jobs/recommend`,
+      `${AI_SERVICE_URL}/recommend-jobs`,
       {
         method: 'POST',
         headers: {
@@ -1200,7 +1200,7 @@ const handlePlacementPrediction = async () => {
   try {
 
     const response = await fetch(
-      `${API_BASE_URL}/api/placement/predict`,
+      `${AI_SERVICE_URL}/predict-placement`,
       {
         method: 'POST',
         headers: {
