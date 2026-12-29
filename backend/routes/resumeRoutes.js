@@ -4,6 +4,7 @@ const router = express.Router()
 const multer = require('multer')
 const path = require('path')
 const axios = require('axios')
+const AI_SERVICE_URL = "https://ai-campus-placement-ai.onrender.com";
 const fs = require('fs')
 const FormData = require('form-data')
 
