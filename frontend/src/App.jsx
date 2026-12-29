@@ -15,6 +15,7 @@ import { useState } from 'react'
 import * as XLSX from 'xlsx'
 import './App.css'
 const API_BASE_URL = "https://ai-campus-placement-system.onrender.com";
+const AI_SERVICE_URL = "https://ai-campus-placement-ai.onrender.com";
 function App() {
   const [role, setRole] = useState('Student')
   const [page, setPage] = useState('login')
@@ -1057,7 +1058,7 @@ async function handleJobMatch(e) {
 
   try {
     const response = await fetch(
-      `${API_BASE_URL}/api/jobs/match`,
+      `${AI_SERVICE_URL}/match-job`,
       {
         method: 'POST',
         headers: {
