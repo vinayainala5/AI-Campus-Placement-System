@@ -75,9 +75,9 @@ router.post(
             )
 
             const response = await axios.post(
-                'http://127.0.0.1:8000/analyze-resume',
-                formData,
-                {
+    'https://ai-campus-placement-ai.onrender.com/analyze-resume',
+    formData,
+    {
                     headers: formData.getHeaders()
                 }
             )
