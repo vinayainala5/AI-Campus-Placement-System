@@ -10,10 +10,16 @@ const FormData = require('form-data')
 const authMiddleware = require('../middleware/authMiddleware')
 
 // Configure where uploaded resumes are stored
+
+const uploadDirectory = path.join(__dirname, '../uploads/resumes')
+
+// Automatically create the folder if it does not exist
+fs.mkdirSync(uploadDirectory, { recursive: true })
+
 const storage = multer.diskStorage({
 
     destination: (req, file, cb) => {
-        cb(null, 'uploads/resumes/')
+        cb(null, uploadDirectory)
     },
 
     filename: (req, file, cb) => {
